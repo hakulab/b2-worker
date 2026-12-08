@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   nix:
-    uses: hakulab/devkit/.github/workflows/nix.yml@v4
+    uses: hakulab/devkit/.github/workflows/nix.yml@v5
     with:
       macos: false
     secrets:
@@ -33,11 +33,11 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v4
+        uses: hakulab/devkit/.github/actions/ci-result@v5
 
   deploy:
     needs: [result]
-    uses: hakulab/devkit/.github/workflows/workers-deploy.yml@v4
+    uses: hakulab/devkit/.github/workflows/workers-deploy.yml@v5
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
