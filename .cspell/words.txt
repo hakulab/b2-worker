@@ -1,6 +1,5 @@
 backblaze
 backblazeb2
-cachix
 cloudreve
 deadnix
 devkit
