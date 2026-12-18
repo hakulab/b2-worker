@@ -26,7 +26,7 @@ const filterRawParams = (raw: string, predicate: (param: string) => boolean): st
   return cleaned ? `?${cleaned}` : '';
 };
 
-const isPresigned = (url: URL): boolean => url.searchParams.has('X-Amz-Signature');
+export const isPresigned = (url: URL): boolean => Boolean(url.searchParams.get('X-Amz-Signature'));
 
 // Pre-signed URLs carry their expiry inline (X-Amz-Date + X-Amz-Expires). When a
 // stale downloader retries with a long-expired URL, B2 will 401; detecting that
@@ -76,21 +76,25 @@ const pickS3SafeHeaders = (request: Request): Headers => {
 // hostname and are forwarded as-is. Unsigned requests (PeerTube) are signed
 // with the worker's own B2 credentials.
 export const fetchFromB2 = async (request: Request, url: URL, env: Env): Promise<Response> => {
-  const b2Search = stripLogicalPath(url.search);
-  const b2Url = `https://${env.B2_HOSTNAME}${url.pathname}${b2Search}`;
-
   if (isPresigned(url)) {
     if (isPresignedExpired(url)) {
       return new Response('Pre-signed URL expired', { status: 401 });
     }
     // Pre-signed URLs (e.g., from Cloudreve) already carry valid S3 auth
     // params signed against B2's hostname. Forward as-is.
+    const b2Search = stripLogicalPath(url.search);
+    const b2Url = `https://${env.B2_HOSTNAME}${url.pathname}${b2Search}`;
     const b2Request = new Request(b2Url, {
       method: request.method,
       headers: pickS3SafeHeaders(request),
     });
     return fetch(b2Request);
   }
+
+  // Strip query parameters on unsigned requests so unauthenticated callers
+  // cannot have S3 params (e.g. response-content-type, versionId, acl) signed
+  // with the worker's B2 credentials.
+  const b2Url = `https://${env.B2_HOSTNAME}${url.pathname}`;
 
   if (env.B2_ACCESS_KEY_ID && env.B2_SECRET_ACCESS_KEY) {
     // Unsigned requests (e.g., from PeerTube): sign with our own B2 credentials

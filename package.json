@@ -7,6 +7,7 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
+    "test": "vitest run",
     "upload": "wrangler versions upload"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "eslint": "^10.14.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.159.0"
   },
   "devEngines": {

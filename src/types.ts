@@ -4,4 +4,5 @@ export interface Env {
   B2_SECRET_ACCESS_KEY?: string;
   UMAMI_ENDPOINT?: string;
   UMAMI_WEBSITE_ID?: string;
+  UNSIGNED_ALLOWED_PREFIXES?: readonly string[];
 }
