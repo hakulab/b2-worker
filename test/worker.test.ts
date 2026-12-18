@@ -182,6 +182,39 @@ describe('worker.fetch', () => {
       },
     );
 
+    it('strips query parameters on allowed unsigned requests before signing or fetching from B2', async () => {
+      const request = new Request(
+        'https://b2.example.com/hakula-videos/avatars/a.jpg?response-content-type=text/html&versionId=1',
+      );
+      runtime.fetchMock.mockResolvedValueOnce(
+        new Response('image-bytes', {
+          status: 200,
+          headers: {
+            'Content-Length': '11',
+            'Content-Type': 'image/jpeg',
+          },
+        }),
+      );
+      const envWithCredentials: Env = {
+        ...BASE_ENV,
+        B2_ACCESS_KEY_ID: 'test-key-id',
+        B2_SECRET_ACCESS_KEY: 'test-secret-key',
+      };
+
+      const response = await worker.fetch(request, envWithCredentials, runtime.ctx);
+
+      expect(response.status).toBe(200);
+      expect(runtime.fetchMock).toHaveBeenCalledTimes(1);
+      const [upstreamRequest] = runtime.fetchMock.mock.calls[0] ?? [];
+      expect(upstreamRequest).toBeInstanceOf(Request);
+      if (!(upstreamRequest instanceof Request)) {
+        throw new Error('Expected upstream fetch to be called with a Request instance');
+      }
+      expect(upstreamRequest.url).toBe(
+        `https://${BASE_ENV.B2_HOSTNAME}/hakula-videos/avatars/a.jpg`,
+      );
+    });
+
     it.each([
       ['staging prefix', '/hakula-videos/staging/file.mp4'],
       ['private segment', '/hakula-videos/web-videos/private/file.mp4'],

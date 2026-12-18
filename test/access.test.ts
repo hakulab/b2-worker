@@ -83,6 +83,7 @@ describe('isAllowedUnsignedPath', () => {
       ['malformed percent escape', '/hakula-videos/avatars/%ZZ.jpg'],
       ['double slash', '/hakula-videos/avatars//a.jpg'],
       ['root path', '/'],
+      ['bare prefix without trailing slash', '/hakula-videos/avatars'],
       ['trailing slash on prefix', '/hakula-videos/avatars/'],
       ['trailing slash on subpath', '/hakula-videos/avatars/sub/'],
       ['missing leading slash', 'hakula-videos/avatars/a.jpg'],
