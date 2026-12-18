@@ -22,11 +22,20 @@ jobs:
     with:
       macos: never
 
+  test:
+    permissions:
+      contents: read
+      id-token: write
+    uses: hakulab/devkit/.github/workflows/node.yml@v8
+    with:
+      coverage: false
+      macos: never
+
   result:
     name: CI Result
     # A skipped required check passes, so the gate must run after failures too.
     if: ${{ !cancelled() }}
-    needs: [nix]
+    needs: [nix, test]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

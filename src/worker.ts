@@ -1,8 +1,9 @@
 import type { ExecutionContext, ExportedHandler } from '@cloudflare/workers-types';
 
+import { isAllowedUnsignedPath } from './access';
 import { trackIfNeeded } from './analytics';
 import { cacheIfEligible, getCached } from './cache';
-import { fetchFromB2 } from './s3';
+import { fetchFromB2, isPresigned } from './s3';
 import type { Env } from './types';
 
 // -----------------------------------------------------------------------------
@@ -41,6 +42,22 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    if (!isPresigned(url)) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return withCors(
+          new Response('Method Not Allowed', {
+            status: 405,
+            headers: { Allow: 'GET, HEAD, OPTIONS' },
+          }),
+        );
+      }
+      if (!isAllowedUnsignedPath(url.pathname, env.UNSIGNED_ALLOWED_PREFIXES)) {
+        return withCors(
+          new Response(request.method === 'HEAD' ? null : 'Forbidden', { status: 403 }),
+        );
+      }
+    }
 
     const cached = await getCached(request);
     if (cached) {

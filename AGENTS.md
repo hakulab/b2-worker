@@ -5,7 +5,8 @@ Read [README.md](README.md) for setup, configuration, and deployment.
 ## Worker contracts
 
 - Use Web APIs available in Cloudflare Workers. The runtime has no `nodejs_compat` flag.
-- Preserve pre-signed S3 URLs without modification. Sign unsigned upstream requests with `aws4fetch` when private bucket credentials are available.
+- Enforce the default-deny unsigned prefix allowlist (`UNSIGNED_ALLOWED_PREFIXES`, `GET` and `HEAD` only) before cache lookup, B2 fetch, and analytics.
+- Preserve pre-signed S3 URLs without modification. Sign allowed unsigned upstream requests with `aws4fetch` when private bucket credentials are available.
 - Keep cached object responses below 100 MB to fit the Worker's 128 MB memory limit.
 
 ## Operations
@@ -18,5 +19,6 @@ Read [README.md](README.md) for setup, configuration, and deployment.
 Run `nix develop -c true` once in each new checkout or worktree to install the pre-commit hooks.
 
 ```bash
+nix develop -c pnpm test
 nix develop -c run-hooks
 ```

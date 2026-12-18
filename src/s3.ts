@@ -26,12 +26,12 @@ const filterRawParams = (raw: string, predicate: (param: string) => boolean): st
   return cleaned ? `?${cleaned}` : '';
 };
 
-const isPresigned = (url: URL): boolean => url.searchParams.has('X-Amz-Signature');
+export const isPresigned = (url: URL): boolean => Boolean(url.searchParams.get('X-Amz-Signature'));
 
 // Pre-signed URLs carry their expiry inline (X-Amz-Date + X-Amz-Expires). When a
 // stale downloader retries with a long-expired URL, B2 will 401; detecting that
 // locally short-circuits the round-trip.
-const isPresignedExpired = (url: URL): boolean => {
+export const isPresignedExpired = (url: URL): boolean => {
   const date = url.searchParams.get('X-Amz-Date');
   const expires = url.searchParams.get('X-Amz-Expires');
   if (!date || !expires) {

@@ -16,5 +16,6 @@ pkgs
 statix
 taplo
 umami
+unstub
 workerd
 worktree
