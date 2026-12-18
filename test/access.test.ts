@@ -56,8 +56,7 @@ describe('isAllowedUnsignedPath', () => {
       '/hakula-videos/streaming-playlists/hls/private/id/master.m3u8',
       '/hakula-videos/web-videos/PRIVATE/a.mp4',
       '/hakula-videos/web-videos/Private/a.mp4',
-      // cspell:disable-next-line
-      '/hakula-videos/web-videos/p%72ivate/a.mp4',
+      '/hakula-videos/web-videos/p%72ivate/a.mp4', // cspell:disable-line
       '/hakula-videos/web-videos/private',
     ])('denies private path %s', (pathname) => {
       const allowed = isAllowedUnsignedPath(pathname, PUBLIC_PREFIXES);
