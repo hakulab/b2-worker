@@ -19,8 +19,6 @@ jobs:
       contents: read
       id-token: write
     uses: hakulab/devkit/.github/workflows/nix.yml@v9
-    with:
-      macos: never
 
   test:
     permissions:
@@ -29,7 +27,6 @@ jobs:
     uses: hakulab/devkit/.github/workflows/node.yml@v9
     with:
       coverage: false
-      macos: never
 
   result:
     name: CI Result
