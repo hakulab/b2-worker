@@ -1,7 +1,0 @@
-{
-  "config": {
-    "extends": "./.markdownlint.jsonc",
-  },
-
-  "gitignore": true,
-}

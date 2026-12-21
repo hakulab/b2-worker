@@ -18,13 +18,13 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix.yml@v9
+    uses: hakulab/devkit/.github/workflows/nix.yml@v11
 
   test:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/node.yml@v9
+    uses: hakulab/devkit/.github/workflows/node.yml@v11
     with:
       coverage: false
 
@@ -40,14 +40,14 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v9
+        uses: hakulab/devkit/.github/actions/ci-result@v11
 
   deploy:
     needs: [result]
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/workers-deploy.yml@v9
+    uses: hakulab/devkit/.github/workflows/workers-deploy.yml@v11
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
